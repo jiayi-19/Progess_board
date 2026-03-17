@@ -323,13 +323,36 @@
     applyTheme(getTheme());
 
     // ---- Load projects from projects/ directory ----
+    function parseISODate(s) {
+      return new Date(`${s}T00:00:00`);
+    }
+
+    function byDateAsc(a, b) {
+      return parseISODate(a.date) - parseISODate(b.date);
+    }
+
+    function submissionDate(project) {
+      const events = (project.timeline || []).slice().sort(byDateAsc);
+      const preferred = events.find(e => /submission|full paper|paper due|abstract due/i.test(e.label || ""));
+      return parseISODate((preferred || events[0] || { date: "9999-12-31" }).date);
+    }
+
     async function loadProjects() {
-      const indexRes = await fetch("projects/index.json");
+      const indexRes = await fetch("projects/index.json", { cache: "no-store" });
       const files = await indexRes.json();
       const projects = await Promise.all(
-        files.map(f => fetch(`projects/${f}`).then(r => r.json()))
+        files.map(f => fetch(`projects/${f}`, { cache: "no-store" }).then(r => r.json()))
       );
-      return projects;
+
+      // Normalize timelines so edited dates/ordering in JSON always apply consistently.
+      const normalized = projects.map(p => ({
+        ...p,
+        timeline: (p.timeline || []).slice().sort(byDateAsc)
+      }));
+
+      // Show conferences by submission date: earliest first.
+      normalized.sort((a, b) => submissionDate(a) - submissionDate(b));
+      return normalized;
     }
 
     const ICONS = { done: "\u2713", current: "\u25B8", pending: "\u2022" };
@@ -342,8 +365,8 @@
     function tlStatus(events) {
       const today = new Date(); today.setHours(0,0,0,0);
       return events.map((ev, i) => {
-        const d = new Date(ev.date+"T00:00:00");
-        const nx = i < events.length-1 ? new Date(events[i+1].date+"T00:00:00") : null;
+        const d = parseISODate(ev.date);
+        const nx = i < events.length-1 ? parseISODate(events[i+1].date) : null;
         let s = today >= d ? (nx === null || today < nx ? "current" : "past") : "future";
         return { ...ev, status: s };
       });
@@ -351,7 +374,7 @@
 
     function tlFill(events) {
       const today = new Date(); today.setHours(0,0,0,0);
-      const dates = events.map(e => new Date(e.date+"T00:00:00"));
+      const dates = events.map(e => parseISODate(e.date));
       if (today <= dates[0]) return 0;
       if (today >= dates[dates.length-1]) return 100;
       for (let i = 0; i < dates.length-1; i++) {
@@ -364,7 +387,7 @@
     }
 
     function fmtDate(s) {
-      return new Date(s+"T00:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric"});
+      return parseISODate(s).toLocaleDateString("en-US",{month:"short",day:"numeric"});
     }
 
     function toggle(id) { document.getElementById(id).classList.toggle("open"); }

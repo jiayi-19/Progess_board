@@ -1,12 +1,12 @@
 {
-  "name": "ASPLOS 2027 April Cycle",
-  "description": "Submission and review milestones for ASPLOS 2027 April cycle.",
+  "name": "Fast-AIPS",
+  "description": "Current Progress: Waiting for the ISCA results.",
   "steps": [
-    { "label": "Idea Brainstorm",   "status": "current" },
-    { "label": "Experiment Design", "status": "pending" },
-    { "label": "Running Exp",       "status": "pending" },
-    { "label": "Results",           "status": "pending" },
-    { "label": "Paper Drafting",    "status": "pending" }
+    { "label": "Idea Brainstorm",   "status": "done" },
+    { "label": "Experiment Design", "status": "done" },
+    { "label": "Running Exp",       "status": "done" },
+    { "label": "Results",           "status": "done" },
+    { "label": "Paper Drafting",    "status": "current" }
   ],
   "venue": "ASPLOS 2027 (April Cycle)",
   "venueUrl": "https://www.asplos-conference.org/asplos2026/call-for-papers-asplos27/",

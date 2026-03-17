@@ -1,9 +1,9 @@
 {
-  "name": "NeurIPS 2026 Progress",
-  "description": "Planning and execution timeline for NeurIPS 2026.",
+  "name": "Agent Serving",
+  "description": "Current Progress: Idea formalization done",
   "steps": [
-    { "label": "Idea Brainstorm",   "status": "current" },
-    { "label": "Experiment Design", "status": "pending" },
+    { "label": "Idea Brainstorm",   "status": "done" },
+    { "label": "Experiment Design", "status": "current" },
     { "label": "Running Exp",       "status": "pending" },
     { "label": "Results",           "status": "pending" },
     { "label": "Paper Drafting",    "status": "pending" }
