@@ -1,6 +1,6 @@
 {
-  "name": "ASPLOS 2027 September Cycle",
-  "description": "Submission and review milestones for ASPLOS 2027 September cycle.",
+  "name": "Self-Evolving Embodied AI",
+  "description": "Current Progress: Idea finalization",
   "steps": [
     { "label": "Idea Brainstorm",   "status": "current" },
     { "label": "Experiment Design", "status": "pending" },
