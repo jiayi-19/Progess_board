@@ -1,0 +1,17 @@
+{
+  "name": "NeurIPS 2026 Progress",
+  "description": "Planning and execution timeline for NeurIPS 2026.",
+  "steps": [
+    { "label": "Idea Brainstorm",   "status": "current" },
+    { "label": "Experiment Design", "status": "pending" },
+    { "label": "Running Exp",       "status": "pending" },
+    { "label": "Results",           "status": "pending" },
+    { "label": "Paper Drafting",    "status": "pending" }
+  ],
+  "venue": "NeurIPS 2026",
+  "venueUrl": "https://neurips.cc/Conferences/FutureMeetings",
+  "timeline": [
+    { "label": "Conference Start", "date": "2026-12-06" },
+    { "label": "Conference End",   "date": "2026-12-12" }
+  ]
+}

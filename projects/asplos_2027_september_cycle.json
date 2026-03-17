@@ -1,0 +1,19 @@
+{
+  "name": "ASPLOS 2027 September Cycle",
+  "description": "Submission and review milestones for ASPLOS 2027 September cycle.",
+  "steps": [
+    { "label": "Idea Brainstorm",   "status": "current" },
+    { "label": "Experiment Design", "status": "pending" },
+    { "label": "Running Exp",       "status": "pending" },
+    { "label": "Results",           "status": "pending" },
+    { "label": "Paper Drafting",    "status": "pending" }
+  ],
+  "venue": "ASPLOS 2027 (September Cycle)",
+  "venueUrl": "https://www.asplos-conference.org/asplos2026/call-for-papers-asplos27/",
+  "timeline": [
+    { "label": "Full Paper Due",        "date": "2026-09-15" },
+    { "label": "Author Response Start", "date": "2026-12-08" },
+    { "label": "Author Response End",   "date": "2026-12-11" },
+    { "label": "Notification",          "date": "2027-01-08" }
+  ]
+}

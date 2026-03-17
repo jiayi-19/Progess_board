@@ -1,7 +1,5 @@
 [
-  "demo_10pct.json",
-  "demo_30pct.json",
-  "example_project_a.json",
-  "demo_70pct.json",
-  "demo_100pct.json"
+  "neurips_2026_progress.json",
+  "asplos_2027_april_cycle.json",
+  "asplos_2027_september_cycle.json"
 ]

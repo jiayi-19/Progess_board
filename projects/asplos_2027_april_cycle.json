@@ -1,0 +1,19 @@
+{
+  "name": "ASPLOS 2027 April Cycle",
+  "description": "Submission and review milestones for ASPLOS 2027 April cycle.",
+  "steps": [
+    { "label": "Idea Brainstorm",   "status": "current" },
+    { "label": "Experiment Design", "status": "pending" },
+    { "label": "Running Exp",       "status": "pending" },
+    { "label": "Results",           "status": "pending" },
+    { "label": "Paper Drafting",    "status": "pending" }
+  ],
+  "venue": "ASPLOS 2027 (April Cycle)",
+  "venueUrl": "https://www.asplos-conference.org/asplos2026/call-for-papers-asplos27/",
+  "timeline": [
+    { "label": "Full Paper Due",        "date": "2026-04-15" },
+    { "label": "Author Response Start", "date": "2026-07-06" },
+    { "label": "Author Response End",   "date": "2026-07-09" },
+    { "label": "Notification",          "date": "2026-07-27" }
+  ]
+}
