@@ -227,6 +227,34 @@
     .venue-name a { color: var(--blue); text-decoration: none; }
     .venue-name a:hover { text-decoration: underline; }
 
+    .next-milestone {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.55rem;
+      font-size: 0.68rem;
+    }
+
+    .next-label {
+      padding: 0.2rem 0.45rem;
+      border-radius: 999px;
+      background: var(--accent-glow);
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .next-title {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .next-date {
+      color: var(--text-muted);
+    }
+
     .timeline { display: flex; position: relative; padding: 0 0.25rem; }
 
     .tl-track {
@@ -390,6 +418,23 @@
       return parseISODate(s).toLocaleDateString("en-US",{month:"short",day:"numeric"});
     }
 
+    function fmtDateLong(s) {
+      return parseISODate(s).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+    }
+
+    function nextMilestone(events) {
+      if (!events || events.length === 0) return null;
+      const today = new Date(); today.setHours(0,0,0,0);
+      const upcoming = events.find(ev => parseISODate(ev.date) >= today);
+      if (upcoming) {
+        const days = Math.ceil((parseISODate(upcoming.date) - today) / 86400000);
+        return { ...upcoming, days, mode: "next" };
+      }
+      const latest = events[events.length - 1];
+      const daysAgo = Math.ceil((today - parseISODate(latest.date)) / 86400000);
+      return { ...latest, days: daysAgo, mode: "latest" };
+    }
+
     function toggle(id) { document.getElementById(id).classList.toggle("open"); }
 
     function render(projects) {
@@ -397,6 +442,7 @@
         const pct = progress(p.steps);
         const tl = tlStatus(p.timeline);
         const fill = tlFill(p.timeline);
+        const next = nextMilestone(p.timeline);
         const sid = `s${i}`;
         return `
         <div class="card">
@@ -420,6 +466,11 @@
           <div class="timeline-section">
             <div class="section-label">Venue Submission</div>
             <div class="venue-name">${p.venueUrl ? `<a href="${p.venueUrl}" target="_blank" rel="noopener">${p.venue}</a>` : p.venue}</div>
+            ${next ? `<div class="next-milestone">
+              <span class="next-label">${next.mode === "next" ? "Next" : "Latest"}</span>
+              <span class="next-title">${next.label}</span>
+              <span class="next-date">${fmtDateLong(next.date)}${next.mode === "next" ? ` (${next.days} day${next.days === 1 ? "" : "s"})` : ` (${next.days} day${next.days === 1 ? "" : "s"} ago)`}</span>
+            </div>` : ""}
             <div class="timeline">
               <div class="tl-track"></div>
               <div class="tl-fill" style="width:${fill}%; --tl-progress:${fill/100}"></div>
