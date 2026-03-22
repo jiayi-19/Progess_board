@@ -1,0 +1,18 @@
+{
+  "name": "Agent Serving",
+  "description": "Current Progress: Idea formalization done",
+  "steps": [
+    { "label": "Idea Brainstorm",   "status": "done" },
+    { "label": "Experiment Design", "status": "current" },
+    { "label": "Running Exp",       "status": "pending" },
+    { "label": "Results",           "status": "pending" },
+    { "label": "Paper Drafting",    "status": "pending" }
+  ],
+  "venue": "SCALE Workshop @ ICML 2026",
+  "venueUrl": "https://scale-icml-2026.github.io/",
+  "timeline": [
+    { "label": "Paper Submission Deadline", "date": "2026-04-24" },
+    { "label": "Author Notification",       "date": "2026-05-15" },
+    { "label": "Workshop Date",             "date": "2026-07-10" }
+  ]
+}
